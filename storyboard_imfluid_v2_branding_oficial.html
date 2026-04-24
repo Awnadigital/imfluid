@@ -1,346 +1,403 @@
-<h2 class="sr-only">Storyboard v2 con branding oficial Imfluid: 7 escenas navegables para video loop de 75 segundos en sala comercial.</h2>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1rem 3rem; font-family: var(--font-sans); }
+.phase-header { display: flex; align-items: center; gap: 10px; margin: 2rem 0 1rem; }
+.phase-pill { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.06em; text-transform: uppercase; }
+.phase-label { font-size: 13px; color: var(--color-text-secondary); }
+.email-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); margin-bottom: 12px; overflow: hidden; }
+.email-card-header { display: flex; align-items: center; gap: 12px; padding: 14px 18px; cursor: pointer; }
+.email-card-header:hover { background: var(--color-background-secondary); }
+.email-num { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; flex-shrink: 0; }
+.email-meta { flex: 1; }
+.email-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+.email-sub { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.email-day { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); white-space: nowrap; }
+.chevron { font-size: 12px; color: var(--color-text-tertiary); transition: transform 0.2s; margin-left: 4px; }
+.chevron.open { transform: rotate(180deg); }
+.email-body { display: none; padding: 0 18px 18px; border-top: 0.5px solid var(--color-border-tertiary); }
+.email-body.open { display: block; }
+.email-body-inner { padding-top: 14px; }
+.label-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.tag { font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 500; }
+.subject-block { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 14px; margin-bottom: 14px; }
+.subject-label { font-size: 11px; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px; }
+.subject-text { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+.body-text { font-size: 14px; line-height: 1.75; color: var(--color-text-primary); white-space: pre-line; }
+.field { background: #FAEEDA; color: #633806; border-radius: 4px; padding: 1px 5px; font-weight: 500; border: 1px dashed #EF9F27; font-size: 13px; }
+.tip-block { border-left: 3px solid #1D9E75; background: #E1F5EE; border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; padding: 8px 12px; margin-top: 14px; font-size: 13px; color: #085041; line-height: 1.55; }
+.timeline { display: flex; align-items: center; gap: 0; margin: 0 0 2rem; overflow-x: auto; padding-bottom: 4px; }
+.tl-step { display: flex; flex-direction: column; align-items: center; min-width: 72px; }
+.tl-dot { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; flex-shrink: 0; }
+.tl-line { height: 2px; flex: 1; min-width: 18px; align-self: center; margin-bottom: 18px; }
+.tl-label { font-size: 10px; color: var(--color-text-tertiary); margin-top: 5px; text-align: center; max-width: 68px; }
+.tl-day { font-size: 11px; font-weight: 500; margin-top: 2px; }
+.stats-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 2rem; }
+.stat-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 14px; }
+.stat-val { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+.stat-lbl { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.copy-btn { font-size: 12px; padding: 5px 12px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); color: var(--color-text-secondary); cursor: pointer; margin-top: 10px; }
+.copy-btn:hover { background: var(--color-background-secondary); }
+.ok { font-size: 11px; color: var(--color-text-success); margin-left: 8px; display:none; }
+</style>
 
-<div style="margin: 0 0 1rem;">
-  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-    <span style="font-size: 13px; color: var(--color-text-secondary);">Escena <span id="scene-num">1</span> de 7 · v2 con branding oficial</span>
-    <span style="font-size: 13px; color: var(--color-text-secondary);" id="scene-time">0:00 – 0:08</span>
-  </div>
-  <div style="position: relative; height: 4px; background: var(--color-background-secondary); border-radius: 2px; overflow: hidden;">
-    <div id="progress-bar" style="position: absolute; left: 0; top: 0; height: 100%; width: 14%; background: #F04E23; transition: width 0.3s ease;"></div>
-  </div>
+<div class="wrap">
+<h2 class="sr-only">Campaña de 7 emails — liquidación de stock Imfluid</h2>
+
+<div class="stats-row">
+  <div class="stat-card"><div class="stat-val">7</div><div class="stat-lbl">Emails en la secuencia</div></div>
+  <div class="stat-card"><div class="stat-val">14</div><div class="stat-lbl">Días de duración</div></div>
+  <div class="stat-card"><div class="stat-val">3</div><div class="stat-lbl">Fases psicológicas</div></div>
 </div>
 
-<div style="background: #1a1a1a; border-radius: var(--border-radius-lg); padding: 16px; margin-bottom: 1rem;">
-  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-    <span style="font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 0.1em;">FRAME 16:9 · TV PARED</span>
-    <span style="font-size: 11px; color: rgba(255,255,255,0.5);" id="scene-label">Apertura</span>
-  </div>
-  <div id="frame-canvas" style="position: relative; width: 100%; aspect-ratio: 16 / 9; background: #fff; border-radius: var(--border-radius-md); overflow: hidden;"></div>
+<div style="display:flex;align-items:center;gap:0;margin-bottom:2rem;overflow-x:auto;padding-bottom:6px;">
+  <div class="tl-step"><div class="tl-dot" style="background:#E6F1FB;color:#0C447C;">1</div><div class="tl-label" style="color:#0C447C;">Conciencia</div><div class="tl-day" style="color:#185FA5;">Día 1</div></div>
+  <div class="tl-line" style="background:#B5D4F4;"></div>
+  <div class="tl-step"><div class="tl-dot" style="background:#E6F1FB;color:#0C447C;">2</div><div class="tl-label" style="color:#0C447C;">Valor</div><div class="tl-day" style="color:#185FA5;">Día 3</div></div>
+  <div class="tl-line" style="background:#B5D4F4;"></div>
+  <div class="tl-step"><div class="tl-dot" style="background:#FAEEDA;color:#633806;">3</div><div class="tl-label" style="color:#633806;">Prueba social</div><div class="tl-day" style="color:#BA7517;">Día 5</div></div>
+  <div class="tl-line" style="background:#FAC775;"></div>
+  <div class="tl-step"><div class="tl-dot" style="background:#FAEEDA;color:#633806;">4</div><div class="tl-label" style="color:#633806;">Objeciones</div><div class="tl-day" style="color:#BA7517;">Día 7</div></div>
+  <div class="tl-line" style="background:#FAC775;"></div>
+  <div class="tl-step"><div class="tl-dot" style="background:#FCEBEB;color:#791F1F;">5</div><div class="tl-label" style="color:#791F1F;">Urgencia</div><div class="tl-day" style="color:#A32D2D;">Día 10</div></div>
+  <div class="tl-line" style="background:#F7C1C1;"></div>
+  <div class="tl-step"><div class="tl-dot" style="background:#FCEBEB;color:#791F1F;">6</div><div class="tl-label" style="color:#791F1F;">Escasez</div><div class="tl-day" style="color:#A32D2D;">Día 12</div></div>
+  <div class="tl-line" style="background:#F7C1C1;"></div>
+  <div class="tl-step"><div class="tl-dot" style="background:#FCEBEB;color:#791F1F;">7</div><div class="tl-label" style="color:#791F1F;">Cierre</div><div class="tl-day" style="color:#A32D2D;">Día 14</div></div>
 </div>
 
-<div style="display: flex; gap: 8px; margin-bottom: 1.25rem; flex-wrap: wrap;">
-  <button id="btn-prev" style="flex: 0 0 auto; padding: 8px 14px;">← Anterior</button>
-  <button id="btn-play" style="flex: 1; padding: 8px 14px;" onclick="togglePlay()">▶ Reproducir secuencia</button>
-  <button id="btn-next" style="flex: 0 0 auto; padding: 8px 14px;">Siguiente →</button>
+<div class="phase-header">
+  <span class="phase-pill" style="background:#E6F1FB;color:#0C447C;">Fase 1 — Conciencia y valor</span>
+  <span class="phase-label">Emails 1–2 · Días 1 y 3</span>
 </div>
 
-<div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px 16px; margin-bottom: 1rem;">
-  <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px;">
-    <div>
-      <p style="font-size: 11px; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 4px;">Propósito narrativo</p>
-      <p id="scene-purpose" style="font-size: 13px; line-height: 1.5; margin: 0; color: var(--color-text-primary);"></p>
+<div class="email-card" id="c1">
+  <div class="email-card-header" onclick="toggle('b1','ch1')">
+    <div class="email-num" style="background:#E6F1FB;color:#0C447C;">1</div>
+    <div class="email-meta">
+      <div class="email-title">Aviso exclusivo para clientes Imfluid</div>
+      <div class="email-sub">Apertura · Trigger: conciencia de oportunidad</div>
     </div>
-    <div>
-      <p style="font-size: 11px; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 4px;">Producción</p>
-      <p id="scene-production" style="font-size: 13px; line-height: 1.5; margin: 0; color: var(--color-text-primary);"></p>
+    <div class="email-day">Día 1</div>
+    <div class="chevron" id="ch1">▼</div>
+  </div>
+  <div class="email-body" id="b1">
+    <div class="email-body-inner">
+      <div class="label-row">
+        <span class="tag" style="background:#E6F1FB;color:#0C447C;">Apertura</span>
+        <span class="tag" style="background:#EAF3DE;color:#27500A;">Tono: cercano</span>
+        <span class="tag" style="background:#F1EFE8;color:#444441;">Sin presión</span>
+      </div>
+      <div class="subject-block">
+        <div class="subject-label">Asunto</div>
+        <div class="subject-text">[NOMBRE], tenemos algo reservado para usted</div>
+      </div>
+      <div class="body-text">Estimado/a <span class="field">[NOMBRE]</span>,
+
+Antes de comunicarlo al mercado general, quería avisarle a usted primero.
+
+Estamos liberando stock seleccionado de nuestra línea <span class="field">[PRODUCTO]</span> — los mismos equipos que usted ya conoce y ha operado — con condiciones especiales que no vamos a repetir.
+
+¿Por qué a usted primero? Porque lleva <span class="field">[X años/meses]</span> trabajando con nosotros, y eso merece un trato diferente.
+
+Esta semana le estaré enviando los detalles completos. Si quiere adelantarse, responda este correo con "me interesa" y le reservo disponibilidad antes de que salga al resto.
+
+<span class="field">[FIRMA DEL VENDEDOR]</span></div>
+      <div class="tip-block">Principio psicológico: reciprocidad y exclusividad. El cliente siente que pertenece a un grupo privilegiado antes de ver la oferta.</div>
     </div>
   </div>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px;">
-  <button class="thumb" data-i="0" style="padding: 6px 4px; font-size: 11px;">1</button>
-  <button class="thumb" data-i="1" style="padding: 6px 4px; font-size: 11px;">2</button>
-  <button class="thumb" data-i="2" style="padding: 6px 4px; font-size: 11px;">3</button>
-  <button class="thumb" data-i="3" style="padding: 6px 4px; font-size: 11px;">4</button>
-  <button class="thumb" data-i="4" style="padding: 6px 4px; font-size: 11px;">5</button>
-  <button class="thumb" data-i="5" style="padding: 6px 4px; font-size: 11px;">6</button>
-  <button class="thumb" data-i="6" style="padding: 6px 4px; font-size: 11px;">7</button>
+<div class="email-card" id="c2">
+  <div class="email-card-header" onclick="toggle('b2','ch2')">
+    <div class="email-num" style="background:#E6F1FB;color:#0C447C;">2</div>
+    <div class="email-meta">
+      <div class="email-title">La oferta completa — por qué vale la pena actuar ahora</div>
+      <div class="email-sub">Propuesta de valor · Trigger: deseo de ventaja competitiva</div>
+    </div>
+    <div class="email-day">Día 3</div>
+    <div class="chevron" id="ch2">▼</div>
+  </div>
+  <div class="email-body" id="b2">
+    <div class="email-body-inner">
+      <div class="label-row">
+        <span class="tag" style="background:#E6F1FB;color:#0C447C;">Propuesta de valor</span>
+        <span class="tag" style="background:#EAF3DE;color:#27500A;">Beneficio claro</span>
+      </div>
+      <div class="subject-block">
+        <div class="subject-label">Asunto</div>
+        <div class="subject-text">Aquí están los detalles: <span class="field">[PRODUCTO]</span> con <span class="field">[X%]</span> de descuento + entrega inmediata</div>
+      </div>
+      <div class="body-text">Estimado/a <span class="field">[NOMBRE]</span>,
+
+Como le prometí, aquí van los detalles:
+
+Estamos liquidando <span class="field">[CANTIDAD]</span> unidades de <span class="field">[PRODUCTO]</span> a un precio que no habíamos ofrecido antes: <span class="field">[X%]</span> de descuento sobre lista, con despacho en <span class="field">[plazo de entrega]</span>.
+
+Lo que esto significa para usted en la práctica:
+— Abastecimiento inmediato sin espera de importación
+— Precio protegido frente a la variación de tipo de cambio
+— Mismo estándar de calidad que ya conoce
+
+¿Tiene alguna necesidad de <span class="field">[PRODUCTO]</span> en los próximos 3 meses? Si es así, este es el momento de adelantar la compra.
+
+Respóndame o llámeme al <span class="field">[TELÉFONO]</span> para conversar.
+
+<span class="field">[FIRMA]</span></div>
+      <div class="tip-block">Principio psicológico: anticipación de ganancia futura. Conecta la oferta con un dolor operacional real del cliente (abastecimiento, precio de dólar).</div>
+    </div>
+  </div>
+</div>
+
+<div class="phase-header">
+  <span class="phase-pill" style="background:#FAEEDA;color:#633806;">Fase 2 — Confianza y reducción de riesgo</span>
+  <span class="phase-label">Emails 3–4 · Días 5 y 7</span>
+</div>
+
+<div class="email-card" id="c3">
+  <div class="email-card-header" onclick="toggle('b3','ch3')">
+    <div class="email-num" style="background:#FAEEDA;color:#633806;">3</div>
+    <div class="email-meta">
+      <div class="email-title">Lo que otros clientes hicieron con este mismo stock</div>
+      <div class="email-sub">Prueba social · Trigger: validación por pares</div>
+    </div>
+    <div class="email-day">Día 5</div>
+    <div class="chevron" id="ch3">▼</div>
+  </div>
+  <div class="email-body" id="b3">
+    <div class="email-body-inner">
+      <div class="label-row">
+        <span class="tag" style="background:#FAEEDA;color:#633806;">Prueba social</span>
+        <span class="tag" style="background:#F1EFE8;color:#444441;">Confianza</span>
+      </div>
+      <div class="subject-block">
+        <div class="subject-label">Asunto</div>
+        <div class="subject-text">Cómo <span class="field">[EMPRESA REFERENCIA]</span> aprovechó una oferta similar</div>
+      </div>
+      <div class="body-text">Estimado/a <span class="field">[NOMBRE]</span>,
+
+Quiero contarle algo que pasó hace <span class="field">[X meses]</span> con un cliente del sector <span class="field">[minero / agroindustrial / pesquero]</span>.
+
+Tenían la misma situación que usted ahora: oferta de stock disponible, precio conveniente, decisión pendiente. Esperaron dos semanas. Las unidades se agotaron. Tres meses después, cuando las necesitaban con urgencia, tuvieron que importarlas a precio de mercado con plazo de espera de 8 semanas.
+
+No lo cuento para presionarle. Lo cuento porque es exactamente lo que quiero que usted evite.
+
+La oferta de <span class="field">[PRODUCTO]</span> sigue disponible. Por ahora.
+
+¿Conversamos esta semana?
+
+<span class="field">[FIRMA]</span></div>
+      <div class="tip-block">Principio psicológico: aversión a la pérdida a través de historia de tercero. Más poderoso que decir "usted va a perder" — el cliente proyecta solo.</div>
+    </div>
+  </div>
+</div>
+
+<div class="email-card" id="c4">
+  <div class="email-card-header" onclick="toggle('b4','ch4')">
+    <div class="email-num" style="background:#FAEEDA;color:#633806;">4</div>
+    <div class="email-meta">
+      <div class="email-title">Las 3 dudas más comunes — y sus respuestas</div>
+      <div class="email-sub">Manejo de objeciones · Trigger: reducción de fricción cognitiva</div>
+    </div>
+    <div class="email-day">Día 7</div>
+    <div class="chevron" id="ch4">▼</div>
+  </div>
+  <div class="email-body" id="b4">
+    <div class="email-body-inner">
+      <div class="label-row">
+        <span class="tag" style="background:#FAEEDA;color:#633806;">Objeciones</span>
+        <span class="tag" style="background:#EAF3DE;color:#27500A;">Reduce fricción</span>
+      </div>
+      <div class="subject-block">
+        <div class="subject-label">Asunto</div>
+        <div class="subject-text">¿Tiene dudas sobre la oferta? Respondamos ahora</div>
+      </div>
+      <div class="body-text">Estimado/a <span class="field">[NOMBRE]</span>,
+
+En los últimos días he conversado con varios clientes sobre esta oferta. Las mismas preguntas aparecen una y otra vez. Las respondo directamente:
+
+"¿El precio especial incluye IVA?"
+<span class="field">[Respuesta específica de Imfluid]</span>
+
+"¿Puedo pagar en cuotas o con plazo?"
+<span class="field">[Condiciones de pago disponibles]</span>
+
+"¿Qué pasa si el producto tiene algún defecto?"
+Misma garantía de siempre. No cambia nada del proceso de postventa que ya conoce.
+
+Si tiene otra duda que no está aquí, respóndame directamente. Estoy disponible.
+
+<span class="field">[FIRMA]</span></div>
+      <div class="tip-block">Principio psicológico: eliminación de fricción cognitiva. El cliente que no compra muchas veces no tiene objeción racional — tiene incertidumbre. Este email la disuelve.</div>
+    </div>
+  </div>
+</div>
+
+<div class="phase-header">
+  <span class="phase-pill" style="background:#FCEBEB;color:#791F1F;">Fase 3 — Urgencia y cierre</span>
+  <span class="phase-label">Emails 5–7 · Días 10, 12 y 14</span>
+</div>
+
+<div class="email-card" id="c5">
+  <div class="email-card-header" onclick="toggle('b5','ch5')">
+    <div class="email-num" style="background:#FCEBEB;color:#791F1F;">5</div>
+    <div class="email-meta">
+      <div class="email-title">Quedan <span class="field">[X]</span> unidades — actualización de stock</div>
+      <div class="email-sub">Urgencia real · Trigger: escasez informativa</div>
+    </div>
+    <div class="email-day">Día 10</div>
+    <div class="chevron" id="ch5">▼</div>
+  </div>
+  <div class="email-body" id="b5">
+    <div class="email-body-inner">
+      <div class="label-row">
+        <span class="tag" style="background:#FCEBEB;color:#791F1F;">Urgencia</span>
+        <span class="tag" style="background:#F1EFE8;color:#444441;">Datos concretos</span>
+      </div>
+      <div class="subject-block">
+        <div class="subject-label">Asunto</div>
+        <div class="subject-text">Actualización: quedan <span class="field">[X]</span> unidades de <span class="field">[PRODUCTO]</span></div>
+      </div>
+      <div class="body-text">Estimado/a <span class="field">[NOMBRE]</span>,
+
+Una actualización rápida sobre el stock que le comenté:
+
+Al día de hoy quedan <span class="field">[X unidades / X % del stock inicial]</span> disponibles. En los últimos días confirmamos pedidos de <span class="field">[N clientes]</span> de la cartera.
+
+No quiero que usted se quede afuera por una demora en la decisión.
+
+Si quiere, puedo reservar <span class="field">[X unidades]</span> a su nombre por 48 horas — sin compromiso de pago todavía — para que tenga tiempo de aprobar internamente.
+
+Solo responda "reservar" y yo gestiono el resto.
+
+<span class="field">[FIRMA]</span></div>
+      <div class="tip-block">Principio psicológico: escasez + micro-compromiso. La reserva sin pago reduce la barrera de entrada al mínimo. El "sí pequeño" abre el camino al "sí grande".</div>
+    </div>
+  </div>
+</div>
+
+<div class="email-card" id="c6">
+  <div class="email-card-header" onclick="toggle('b6','ch6')">
+    <div class="email-num" style="background:#FCEBEB;color:#791F1F;">6</div>
+    <div class="email-meta">
+      <div class="email-title">El precio especial cierra en 48 horas</div>
+      <div class="email-sub">Deadline real · Trigger: urgencia de tiempo</div>
+    </div>
+    <div class="email-day">Día 12</div>
+    <div class="chevron" id="ch6">▼</div>
+  </div>
+  <div class="email-body" id="b6">
+    <div class="email-body-inner">
+      <div class="label-row">
+        <span class="tag" style="background:#FCEBEB;color:#791F1F;">Deadline</span>
+        <span class="tag" style="background:#FAEEDA;color:#633806;">Alta conversión</span>
+      </div>
+      <div class="subject-block">
+        <div class="subject-label">Asunto</div>
+        <div class="subject-text">Último aviso: el descuento en <span class="field">[PRODUCTO]</span> vence el <span class="field">[FECHA]</span></div>
+      </div>
+      <div class="body-text">Estimado/a <span class="field">[NOMBRE]</span>,
+
+Le escribo porque el plazo para acceder al precio especial de liquidación vence el <span class="field">[FECHA — día y hora]</span>.
+
+Después de esa fecha, el stock restante vuelve a precio regular — si es que queda.
+
+Entiendo que estas decisiones a veces dependen de aprobaciones internas. Si necesita que le prepare una cotización formal para presentar a su jefatura o área de compras, puedo tenerla lista en menos de 2 horas.
+
+Solo dígame.
+
+<span class="field">[FIRMA]</span>
+<span class="field">[TELÉFONO DIRECTO]</span></div>
+      <div class="tip-block">Principio psicológico: deadline concreto + facilitación de aprobación interna. Muchas ventas B2B no se pierden por el comprador sino por los procesos internos. Este email los anticipa.</div>
+    </div>
+  </div>
+</div>
+
+<div class="email-card" id="c7">
+  <div class="email-card-header" onclick="toggle('b7','ch7')">
+    <div class="email-num" style="background:#FCEBEB;color:#791F1F;">7</div>
+    <div class="email-meta">
+      <div class="email-title">Cierre definitivo — ¿sigo contando con usted?</div>
+      <div class="email-sub">Cierre emocional · Trigger: pertenencia y relación</div>
+    </div>
+    <div class="email-day">Día 14</div>
+    <div class="chevron" id="ch7">▼</div>
+  </div>
+  <div class="email-body" id="b7">
+    <div class="email-body-inner">
+      <div class="label-row">
+        <span class="tag" style="background:#FCEBEB;color:#791F1F;">Cierre</span>
+        <span class="tag" style="background:#EEEDFE;color:#3C3489;">Relacional</span>
+      </div>
+      <div class="subject-block">
+        <div class="subject-label">Asunto</div>
+        <div class="subject-text">El último correo sobre esto, lo prometo</div>
+      </div>
+      <div class="body-text">Estimado/a <span class="field">[NOMBRE]</span>,
+
+Hoy cerramos la campaña de liquidación de <span class="field">[PRODUCTO]</span>. Las unidades restantes se reasignan o retiran del precio especial hoy a las <span class="field">[HORA]</span>.
+
+Si no pudo avanzar esta vez, lo entiendo completamente. Los tiempos y presupuestos no siempre se alinean.
+
+Solo quería asegurarme de que tuvo la información completa. Y si en algún momento necesita <span class="field">[PRODUCTO]</span> o cualquier otro equipo de nuestra línea, sabe dónde encontrarme.
+
+Ha sido un placer trabajar con usted estos <span class="field">[X años]</span>.
+
+<span class="field">[FIRMA]</span></div>
+      <div class="tip-block">Principio psicológico: cierre sin quema de puentes. Protege la relación comercial a largo plazo. El cliente que no compró hoy sigue siendo cliente — y este email lo refuerza.</div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top:2rem;">
+  <button class="copy-btn" onclick="copiarResumen()">Copiar resumen de secuencia para brief de equipo</button>
+  <span class="ok" id="okMsg">Copiado</span>
+</div>
 </div>
 
 <script>
-const ORANGE = '#F04E23';
-const ORANGE_DARK = '#D63E16';
-const DARK = '#3A3A3A';
-const WHITE = '#ffffff';
-
-function logo(scale, color, bg) {
-  const sz = scale;
-  const c = color || ORANGE;
-  const b = bg || 'transparent';
-  return `
-    <div style="display: inline-flex; align-items: center; background: ${b}; padding: ${sz*0.3}vw ${sz*0.6}vw; border-radius: ${sz*0.4}vw;">
-      <span style="font-size: ${sz}vw; font-weight: 700; color: ${c}; letter-spacing: -0.04em; line-height: 1; font-family: 'Inter', system-ui, sans-serif;">imf<span style="font-style: italic;">l</span>uid</span>
-    </div>
-  `;
+function toggle(bodyId, chevId) {
+  var b = document.getElementById(bodyId);
+  var c = document.getElementById(chevId);
+  var isOpen = b.classList.contains('open');
+  b.classList.toggle('open', !isOpen);
+  c.classList.toggle('open', !isOpen);
 }
 
-function blob(opts) {
-  return `<div style="position: absolute; ${opts}"></div>`;
+function copiarResumen() {
+  var txt = `CAMPAÑA 7 EMAILS — IMFLUID LIQUIDACIÓN DE STOCK
+================================================
+
+EMAIL 1 — Día 1 | Apertura / Exclusividad
+Asunto: [NOMBRE], tenemos algo reservado para usted
+Objetivo: Generar curiosidad y sentido de privilegio antes de mostrar la oferta.
+
+EMAIL 2 — Día 3 | Propuesta de valor
+Asunto: Aquí están los detalles: [PRODUCTO] con [X%] de descuento + entrega inmediata
+Objetivo: Presentar la oferta completa conectada a un beneficio operacional real.
+
+EMAIL 3 — Día 5 | Prueba social
+Asunto: Cómo [EMPRESA REFERENCIA] aprovechó una oferta similar
+Objetivo: Activar aversión a la pérdida mediante historia de tercero.
+
+EMAIL 4 — Día 7 | Manejo de objeciones
+Asunto: ¿Tiene dudas sobre la oferta? Respondamos ahora
+Objetivo: Eliminar fricción cognitiva y resolver barreras de decisión.
+
+EMAIL 5 — Día 10 | Urgencia + micro-compromiso
+Asunto: Actualización: quedan [X] unidades de [PRODUCTO]
+Objetivo: Escasez real + ofrecer reserva sin compromiso de pago.
+
+EMAIL 6 — Día 12 | Deadline concreto
+Asunto: Último aviso: el descuento en [PRODUCTO] vence el [FECHA]
+Objetivo: Fecha límite real + facilitar aprobación interna del cliente.
+
+EMAIL 7 — Día 14 | Cierre relacional
+Asunto: El último correo sobre esto, lo prometo
+Objetivo: Cerrar sin quemar puentes. Proteger la relación a largo plazo.`;
+  navigator.clipboard.writeText(txt).then(function() {
+    var ok = document.getElementById('okMsg');
+    ok.style.display = 'inline';
+    setTimeout(function(){ ok.style.display = 'none'; }, 2500);
+  });
 }
-
-const scenes = [
-  {
-    label: 'Apertura / Hook',
-    time: '0:00 – 0:08',
-    purpose: 'Atrapar la mirada al inicio de cada loop. Las formas orgánicas naranjas envuelven el logo, identidad inmediata.',
-    production: 'Motion graphic. Las formas tipo "pill" entran desde los bordes y se acomodan. Logo aparece al final con leve scale-up.',
-    render: () => `
-      <div style="position: absolute; inset: 0; background: #fff; overflow: hidden;">
-        <div style="position: absolute; top: -10%; left: -8%; width: 45%; height: 70%; background: ${ORANGE}; border-radius: 50% 40% 45% 55% / 60% 50% 50% 40%;"></div>
-        <div style="position: absolute; bottom: -15%; right: -10%; width: 50%; height: 75%; background: ${ORANGE}; border-radius: 45% 55% 50% 50% / 50% 60% 40% 50%;"></div>
-        <div style="position: absolute; top: 20%; right: 15%; width: 18%; height: 30%; background: ${ORANGE}; opacity: 0.4; border-radius: 50%;"></div>
-        <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-          <div style="background: #fff; padding: 1.2vw 2.5vw; border-radius: 1.5vw;">
-            <span style="font-size: 7vw; font-weight: 700; color: ${ORANGE}; letter-spacing: -0.04em; line-height: 1;">imf<span style="font-style: italic; font-weight: 400;">l</span>uid</span>
-          </div>
-          <div style="margin-top: 2vw; font-size: 1.5vw; color: ${DARK}; font-weight: 500; text-align: center;">Soluciones industriales en gas y fluidos</div>
-        </div>
-        <div style="position: absolute; bottom: 4%; left: 4%; display: flex; align-items: center; gap: 1vw;">
-          <span style="color: #fff; font-size: 1.1vw; font-weight: 500;">imfluid.cl</span>
-          <div style="width: 8vw; height: 1px; background: rgba(255,255,255,0.7);"></div>
-        </div>
-      </div>
-    `
-  },
-  {
-    label: 'Mensaje principal',
-    time: '0:08 – 0:22',
-    purpose: 'Comunicar el diferenciador #1: stock real en Santiago. Conecta emocionalmente con el dolor del comprador industrial (esperar 12 semanas).',
-    production: 'Footage real del almacén con duotono naranja/blanco (estilo de las piezas RRSS). Texto entra por la izquierda, se mantiene 8 seg.',
-    render: () => `
-      <div style="position: absolute; inset: 0; background: #fff; display: grid; grid-template-columns: 50% 50%;">
-        <div style="background: #fff; padding: 4%; display: flex; flex-direction: column; justify-content: center; position: relative;">
-          <div style="position: absolute; top: 4%; left: 4%; display: flex; align-items: center; gap: 1vw;">
-            <span style="color: ${DARK}; font-size: 1.1vw; font-weight: 500;">imfluid.cl</span>
-            <div style="width: 6vw; height: 1px; background: ${DARK};"></div>
-          </div>
-          <div style="font-size: 4.8vw; font-weight: 700; color: ${ORANGE}; letter-spacing: -0.03em; line-height: 1; margin-bottom: 1.5vw;">Stock<br/>inmediato<br/>en Santiago</div>
-          <div style="font-size: 1.5vw; color: ${DARK}; line-height: 1.4; max-width: 85%;">Una válvula que no llega a tiempo puede detener toda la operación.</div>
-          <div style="margin-top: 2vw; display: flex; gap: 0.5vw;">
-            ${[0,1,2].map(i => `<div style="width: 0; height: 0; border-left: 1.2vw solid ${ORANGE}; border-top: 0.8vw solid transparent; border-bottom: 0.8vw solid transparent; opacity: ${0.4 + i*0.3};"></div>`).join('')}
-          </div>
-        </div>
-        <div style="position: relative; background: ${ORANGE}; overflow: hidden;">
-          <div style="position: absolute; top: -5%; right: -10%; width: 70%; height: 50%; background: rgba(255,255,255,0.08); border-radius: 50%;"></div>
-          <div style="position: absolute; inset: 8%; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.1), rgba(255,255,255,0.1) 6px, transparent 6px, transparent 14px); border: 1px dashed rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center;">
-            <span style="color: rgba(255,255,255,0.7); font-size: 1.2vw; letter-spacing: 0.1em; text-align: center;">[ FOTO DUOTONO<br/>OPERARIO + RELOJ ]</span>
-          </div>
-          <div style="position: absolute; top: 4%; right: 4%; background: #fff; padding: 0.6vw 1.2vw; border-radius: 0.8vw;">
-            <span style="font-size: 2vw; font-weight: 700; color: ${ORANGE}; letter-spacing: -0.04em; line-height: 1;">imf<span style="font-style: italic; font-weight: 400;">l</span>uid</span>
-          </div>
-        </div>
-      </div>
-    `
-  },
-  {
-    label: 'Líneas de negocio',
-    time: '0:22 – 0:35',
-    purpose: 'Mostrar el alcance técnico de Imfluid. El visitante identifica si su rubro está cubierto.',
-    production: 'Motion graphic. Las 4 cards entran en cascada con las formas orgánicas naranjas como fondo. Cada card destaca al ser nombrada.',
-    render: () => `
-      <div style="position: absolute; inset: 0; background: #fff; overflow: hidden;">
-        <div style="position: absolute; top: -20%; right: -10%; width: 50%; height: 60%; background: ${ORANGE}; border-radius: 50% 40% 50% 50% / 60% 50% 50% 40%;"></div>
-        <div style="position: absolute; top: 6%; left: 4%; right: 4%; display: flex; justify-content: space-between; align-items: center;">
-          <div>
-            <div style="font-size: 1.2vw; color: ${DARK}; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;">Líneas de negocio</div>
-            <div style="font-size: 3.2vw; font-weight: 700; color: ${DARK}; letter-spacing: -0.03em; line-height: 1.05; margin-top: 0.5vw;">Cuatro divisiones,<br/>una sola garantía técnica.</div>
-          </div>
-          <div style="background: #fff; padding: 0.6vw 1.2vw; border-radius: 0.8vw; box-shadow: 0 0 0 2px rgba(255,255,255,0.3);">
-            <span style="font-size: 2vw; font-weight: 700; color: ${ORANGE}; letter-spacing: -0.04em;">imf<span style="font-style: italic; font-weight: 400;">l</span>uid</span>
-          </div>
-        </div>
-        <div style="position: absolute; bottom: 5%; left: 4%; right: 4%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1vw;">
-          ${[
-            {n:'01', t:'Gas Natural', active: true},
-            {n:'02', t:'GLP'},
-            {n:'03', t:'Criogenia'},
-            {n:'04', t:'Control y Automatización'}
-          ].map(c => `
-            <div style="background: ${c.active ? ORANGE : '#fff'}; border: 2px solid ${ORANGE}; padding: 1.5vw 1.2vw; aspect-ratio: 1; display: flex; flex-direction: column; justify-content: space-between; border-radius: 1vw;">
-              <div style="font-size: 2vw; font-weight: 700; color: ${c.active ? '#fff' : ORANGE}; line-height: 1;">${c.n}</div>
-              <div style="font-size: 1.3vw; font-weight: 700; color: ${c.active ? '#fff' : DARK}; line-height: 1.15;">${c.t}</div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    `
-  },
-  {
-    label: 'OFERTA DEL MES + QR',
-    time: '0:35 – 0:52',
-    purpose: 'Conversión directa. Pieza comercial central del loop. QR diseñado para escaneo a 3-4 metros de distancia.',
-    production: 'Frame estático 17 segundos. Producto del mes editable mensualmente desde plantilla. QR sobre fondo blanco con borde naranja para máximo contraste.',
-    render: () => `
-      <div style="position: absolute; inset: 0; background: ${ORANGE}; display: grid; grid-template-columns: 58% 42%; overflow: hidden;">
-        <div style="position: absolute; top: -10%; left: -5%; width: 35%; height: 50%; border: 2px solid rgba(255,255,255,0.3); border-radius: 50% 40% 45% 55% / 60% 50% 50% 40%;"></div>
-        <div style="padding: 4%; display: flex; flex-direction: column; justify-content: space-between; position: relative; z-index: 2;">
-          <div>
-            <div style="display: inline-block; background: #fff; color: ${ORANGE}; padding: 0.5vw 1.2vw; font-size: 1.1vw; font-weight: 700; letter-spacing: 0.1em; border-radius: 0.5vw;">OFERTA DEL MES</div>
-            <div style="font-size: 1.4vw; color: rgba(255,255,255,0.9); margin-top: 1.5vw; font-weight: 500;">Válvula de Bola</div>
-            <div style="font-size: 5vw; font-weight: 700; color: #fff; line-height: 1; letter-spacing: -0.03em; margin-top: 0.3vw;">Tajo2000</div>
-            <div style="font-size: 1.2vw; color: rgba(255,255,255,0.85); margin-top: 1vw;">Marca ARCO · Calidad europea certificada</div>
-          </div>
-          <div>
-            <div style="font-size: 1.2vw; color: rgba(255,255,255,0.7); text-decoration: line-through;">Antes $24.990</div>
-            <div style="display: flex; align-items: baseline; gap: 1vw;">
-              <div style="font-size: 6vw; font-weight: 700; color: #fff; line-height: 1; letter-spacing: -0.04em;">$18.490</div>
-              <div style="background: #fff; color: ${ORANGE}; padding: 0.3vw 0.8vw; font-size: 1.3vw; font-weight: 700; border-radius: 0.4vw;">-26%</div>
-            </div>
-            <div style="font-size: 1vw; color: rgba(255,255,255,0.8); margin-top: 0.5vw;">Precio neto · Stock limitado</div>
-          </div>
-        </div>
-        <div style="background: #fff; padding: 3%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2vw; position: relative; z-index: 2;">
-          <div style="background: ${ORANGE}; color: #fff; padding: 0.4vw 1.2vw; font-size: 1.1vw; font-weight: 700; letter-spacing: 0.1em; border-radius: 0.4vw;">ESCANEA Y COTIZA</div>
-          <div style="background: #fff; padding: 1vw; border: 3px solid ${ORANGE}; border-radius: 0.8vw;">
-            <svg width="100%" viewBox="0 0 100 100" style="display: block; width: 14vw; height: 14vw;">
-              <rect width="100" height="100" fill="#fff"/>
-              ${Array.from({length: 144}).map((_,i) => {
-                const r = Math.floor(i/12), c = i%12;
-                const fill = (r<3&&c<3)||(r<3&&c>8)||(r>8&&c<3)||((r+c)%2===0&&Math.random()>0.4);
-                return fill ? `<rect x="${c*7+8}" y="${r*7+8}" width="6" height="6" fill="#000"/>` : '';
-              }).join('')}
-              <rect x="8" y="8" width="20" height="20" fill="none" stroke="#000" stroke-width="3"/>
-              <rect x="14" y="14" width="8" height="8" fill="#000"/>
-              <rect x="72" y="8" width="20" height="20" fill="none" stroke="#000" stroke-width="3"/>
-              <rect x="78" y="14" width="8" height="8" fill="#000"/>
-              <rect x="8" y="72" width="20" height="20" fill="none" stroke="#000" stroke-width="3"/>
-              <rect x="14" y="78" width="8" height="8" fill="#000"/>
-            </svg>
-          </div>
-          <div style="color: ${DARK}; font-size: 1.3vw; font-weight: 700; text-align: center;">imfluid.cl/ofertas</div>
-        </div>
-      </div>
-    `
-  },
-  {
-    label: 'Catálogo de marcas',
-    time: '0:52 – 1:05',
-    purpose: 'Validación por respaldo. Las marcas reconocidas (Honeywell, ARCO, RegO) reducen la fricción de confianza para compradores nuevos.',
-    production: 'Grid animado. Logos aparecen en cascada cada 200ms. Al final, todos visibles 4 segundos para lectura completa.',
-    render: () => {
-      const brands = ['Honeywell','ARCO','RegO','Geca','Kagla','Eska','Pegoraro','IKA','Sun Yeh','SIT','Sherwood','Zetkama','TriTech','Dixon','Ebsray','Brahma','Bestobell','Ransome','Gnali','Pacific'];
-      return `
-        <div style="position: absolute; inset: 0; background: #fff; padding: 4%; overflow: hidden;">
-          <div style="position: absolute; bottom: -25%; left: -10%; width: 45%; height: 60%; background: ${ORANGE}; opacity: 0.08; border-radius: 50% 40% 50% 50% / 60% 50% 50% 40%;"></div>
-          <div style="position: relative; z-index: 2;">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <div>
-                <div style="font-size: 1.2vw; color: ${DARK}; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;">Trabajamos con</div>
-                <div style="font-size: 3vw; font-weight: 700; color: ${DARK}; letter-spacing: -0.03em; margin-top: 0.5vw;">+30 marcas líderes <span style="color: ${ORANGE};">a nivel mundial</span></div>
-              </div>
-              <div style="background: ${ORANGE}; padding: 0.6vw 1.2vw; border-radius: 0.8vw;">
-                <span style="font-size: 2vw; font-weight: 700; color: #fff; letter-spacing: -0.04em;">imf<span style="font-style: italic; font-weight: 400;">l</span>uid</span>
-              </div>
-            </div>
-          </div>
-          <div style="position: absolute; bottom: 5%; left: 4%; right: 4%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.7vw;">
-            ${brands.map(b => `
-              <div style="background: #fff; border: 1.5px solid ${ORANGE}; aspect-ratio: 2.2/1; display: flex; align-items: center; justify-content: center; font-size: 1.1vw; font-weight: 700; color: ${DARK}; letter-spacing: -0.01em; border-radius: 0.4vw;">${b}</div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
-  },
-  {
-    label: 'No esperes 12 semanas',
-    time: '1:05 – 1:13',
-    purpose: 'Refuerzo emocional + diferenciadores. Recoge el mensaje central de la campaña RRSS y lo lleva al loop de sala.',
-    production: 'Motion graphic puro inspirado en la pieza RRSS #3. Las líneas de contorno se dibujan con animación de "stroke-draw". Tres diferenciadores aparecen secuencialmente.',
-    render: () => `
-      <div style="position: absolute; inset: 0; background: ${ORANGE}; padding: 4%; overflow: hidden;">
-        <div style="position: absolute; top: 5%; left: 5%; right: 5%; bottom: 5%; border: 1.5px solid rgba(255,255,255,0.5); border-radius: 8vw 4vw 8vw 4vw;"></div>
-        <div style="position: absolute; top: 10%; left: 10%; right: 10%; bottom: 25%; border: 1.5px solid rgba(255,255,255,0.3); border-radius: 6vw 12vw 6vw 6vw;"></div>
-        <div style="position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 8%;">
-          <div style="font-size: 5.5vw; font-weight: 700; color: #fff; letter-spacing: -0.03em; line-height: 1; text-align: center;">No esperes 12 semanas</div>
-          <div style="font-size: 1.8vw; font-weight: 700; color: #fff; margin-top: 1.5vw; text-align: center;">Accede a los equipos que necesitas, sin demoras.</div>
-          <div style="font-size: 1.4vw; color: rgba(255,255,255,0.9); margin-top: 0.6vw; text-align: center;">Stock disponible para responder a tiempo.</div>
-          <div style="display: grid; grid-template-columns: repeat(3, auto); gap: 2vw; margin-top: 2.5vw;">
-            ${[
-              {t:'Despacho', s:'a todo Chile'},
-              {t:'+8.000 SKU', s:'en bodega'},
-              {t:'Ejecutivos', s:'calificados'}
-            ].map(c => `
-              <div style="text-align: center;">
-                <div style="font-size: 1.6vw; font-weight: 700; color: #fff;">${c.t}</div>
-                <div style="font-size: 1vw; color: rgba(255,255,255,0.85); margin-top: 0.3vw;">${c.s}</div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-        <div style="position: absolute; bottom: 4%; left: 4%; display: flex; align-items: center; gap: 1vw;">
-          <span style="color: #fff; font-size: 1.1vw; font-weight: 500;">imfluid.cl</span>
-          <div style="width: 8vw; height: 1px; background: rgba(255,255,255,0.7);"></div>
-        </div>
-      </div>
-    `
-  },
-  {
-    label: 'Cierre / CTA + QR',
-    time: '1:13 – 1:15',
-    purpose: 'Llamado final con datos de contacto y QR secundario al sitio principal. Bridge perfecto al reinicio del loop.',
-    production: 'Solo 2 seg. Transición rápida a escena 1. QR pequeño en esquina, no protagonista (el principal estuvo en escena 4).',
-    render: () => `
-      <div style="position: absolute; inset: 0; background: #fff; padding: 4%; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;">
-        <div style="position: absolute; top: -15%; left: -5%; width: 40%; height: 65%; background: ${ORANGE}; border-radius: 50% 40% 50% 50% / 60% 50% 50% 40%;"></div>
-        <div style="position: absolute; bottom: -20%; right: -10%; width: 45%; height: 60%; background: ${ORANGE}; border-radius: 45% 55% 50% 50% / 50% 60% 40% 50%;"></div>
-        <div style="position: relative; z-index: 2;">
-          <div style="display: inline-flex; background: #fff; padding: 0.8vw 1.6vw; border-radius: 1vw;">
-            <span style="font-size: 3vw; font-weight: 700; color: ${ORANGE}; letter-spacing: -0.04em; line-height: 1;">imf<span style="font-style: italic; font-weight: 400;">l</span>uid</span>
-          </div>
-        </div>
-        <div style="position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: end;">
-          <div>
-            <div style="font-size: 4.5vw; font-weight: 700; color: ${DARK}; letter-spacing: -0.03em; line-height: 1;">Cotiza con un<br/><span style="color: ${ORANGE};">ejecutivo hoy</span></div>
-            <div style="margin-top: 1.5vw; display: grid; gap: 0.4vw;">
-              <div style="color: ${DARK}; font-size: 1.3vw; font-weight: 500;">(56-2) 2696 7479</div>
-              <div style="color: ${DARK}; font-size: 1.3vw;">Exposición #1702, Santiago</div>
-              <div style="color: ${ORANGE}; font-size: 1.5vw; font-weight: 700; margin-top: 0.5vw;">imfluid.cl</div>
-            </div>
-          </div>
-          <div style="background: #fff; padding: 0.8vw; border: 2px solid ${ORANGE}; border-radius: 0.6vw;">
-            <svg width="100%" viewBox="0 0 100 100" style="display: block; width: 8vw; height: 8vw;">
-              <rect width="100" height="100" fill="#fff"/>
-              ${Array.from({length: 144}).map((_,i) => {
-                const r = Math.floor(i/12), c = i%12;
-                const fill = (r<3&&c<3)||(r<3&&c>8)||(r>8&&c<3)||((r+c)%2===0&&Math.random()>0.5);
-                return fill ? `<rect x="${c*7+8}" y="${r*7+8}" width="6" height="6" fill="#000"/>` : '';
-              }).join('')}
-              <rect x="8" y="8" width="20" height="20" fill="none" stroke="#000" stroke-width="3"/>
-              <rect x="14" y="14" width="8" height="8" fill="#000"/>
-              <rect x="72" y="8" width="20" height="20" fill="none" stroke="#000" stroke-width="3"/>
-              <rect x="78" y="14" width="8" height="8" fill="#000"/>
-              <rect x="8" y="72" width="20" height="20" fill="none" stroke="#000" stroke-width="3"/>
-              <rect x="14" y="78" width="8" height="8" fill="#000"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-    `
-  }
-];
-
-let current = 0;
-let playing = false;
-let playTimer = null;
-
-function render(i) {
-  current = i;
-  const s = scenes[i];
-  document.getElementById('frame-canvas').innerHTML = s.render();
-  document.getElementById('scene-num').textContent = i + 1;
-  document.getElementById('scene-time').textContent = s.time;
-  document.getElementById('scene-label').textContent = s.label;
-  document.getElementById('scene-purpose').textContent = s.purpose;
-  document.getElementById('scene-production').textContent = s.production;
-  document.getElementById('progress-bar').style.width = ((i+1)/scenes.length * 100) + '%';
-}
-
-function togglePlay() {
-  playing = !playing;
-  document.getElementById('btn-play').textContent = playing ? '⏸ Pausar' : '▶ Reproducir secuencia';
-  if (playing) {
-    playTimer = setInterval(() => {
-      render((current + 1) % scenes.length);
-    }, 2200);
-  } else {
-    clearInterval(playTimer);
-  }
-}
-
-document.getElementById('btn-prev').onclick = () => { if(playing) togglePlay(); render((current - 1 + scenes.length) % scenes.length); };
-document.getElementById('btn-next').onclick = () => { if(playing) togglePlay(); render((current + 1) % scenes.length); };
-document.querySelectorAll('.thumb').forEach(b => b.onclick = () => { if(playing) togglePlay(); render(parseInt(b.dataset.i)); });
-
-render(0);
 </script>
